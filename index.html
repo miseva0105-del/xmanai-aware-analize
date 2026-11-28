@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="lt">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XMANAI ir AWARE projektu analize</title>
+<style>
+:root{font:16px/1.55 system-ui;color:#142d34;background:#f3f5f1;--green:#006552;--line:#d4ddd7}
+*{box-sizing:border-box}body{margin:0}header{background:#123c36;color:white;padding:2.5rem 0}main,.wrap{width:min(1080px,calc(100% - 2rem));margin:auto}h1,h2,h3,p{margin:0 0 .7rem}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.05em}header p{color:#e0efe8;margin:0}.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1.25rem 0}.panel,article{border:1px solid var(--line);border-radius:14px;background:white;padding:1.15rem}.toolbar,.fields,.links{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end}.fields{margin:1rem 0}.fields label{flex:1;min-width:12rem}a{color:var(--green);text-underline-offset:.2em}button,input,select,textarea{font:inherit;border:1px solid #899d94;border-radius:7px;color:inherit;background:white;padding:.45rem .65rem}button{cursor:pointer;font-weight:650}button.primary{background:var(--green);color:white;border-color:var(--green)}:focus-visible{outline:3px solid #b45108;outline-offset:3px}label{display:block;font-weight:650}select,input:not([type=file]),textarea{display:block;width:100%}textarea{resize:vertical;margin:.35rem 0 .55rem}.meta,small{color:#426058}.meta{font-size:.82rem;font-weight:700;letter-spacing:.03em}.question{border-left:3px solid #91bbab;padding-left:.7rem;margin:.8rem 0}article{margin:.8rem 0}summary{cursor:pointer;font-weight:650;color:var(--green)}details[open] summary{margin-bottom:.65rem}.footer{margin:1rem 0 2rem}#notice{min-height:1.55em;margin:.45rem 0 0}
+</style>
+<header><div class="wrap"><h1>XMANAI ir AWARE projektu analize</h1><p>Perziurekite viesus rezultatus, nagrinekite dokumentus ir fiksuokite pastabas prie konkretaus rezultato.</p></div></header>
+<main>
+<section class="projects" aria-label="Projektai">
+<div class="panel"><h2>XMANAI</h2><p>Paaiskinamasis dirbtinis intelektas gamyboje.</p><div class="links"><a href="https://cordis.europa.eu/project/id/957362">CORDIS kortele</a><a href="https://cordis.europa.eu/project/id/957362/results">Visi rezultatai</a><a href="https://cordis.europa.eu/project/id/957362/reporting">Ataskaitos</a></div></div>
+<div class="panel"><h2>AWARE</h2><p>Dirbtiniu situacijos suvokimu grista pagalba skrydziu vadovams.</p><div class="links"><a href="https://cordis.europa.eu/project/id/101167442">CORDIS kortele</a><a href="https://cordis.europa.eu/project/id/101167442/results">Visi rezultatai</a><a href="https://cordis.europa.eu/project/id/101167442/reporting">Ataskaitos</a><a href="https://www.sesar.eu/projects/AWARE">SESAR</a></div></div>
+</section>
+<section class="panel" aria-labelledby="notes"><h2 id="notes">Komentarai</h2><p>Komentarai automatiskai issaugomi sioje narsykleje. CSV tinka bendrinti, JSON kopija galite ikelti ir testi darba.</p>
+<div class="toolbar"><button type="button" id="csv" class="primary">Eksportuoti CSV</button><button type="button" id="json">Eksportuoti JSON</button><button type="button" id="restore">Ikelti JSON</button><input hidden type="file" id="file" aria-label="Komentaru JSON failas" accept=".json,application/json"></div><p id="notice" role="status"></p></section>
+<section class="fields" aria-label="Rezultatu filtrai"><label>Projektas<select id="project"><option value="">Abu projektai</option><option>XMANAI</option><option>AWARE</option></select></label><label>Tema<select id="topic"><option value="">Visos temos</option></select></label><label>Paieska<input id="query" type="search" placeholder="Pvz., architektura arba TRL"></label></section>
+<h2 id="results-heading">Atrinkti rezultatai</h2><p id="count" role="status"></p><section id="results" aria-labelledby="results-heading"></section>
+<p class="footer"><small>Rezultatu aprasai parengti pagal viesa CORDIS kataloga. Tyrimo isvadas galite uzrasyti perskaite dokumenta.</small></p>
+</main>
+<script>
+const rows = [{"id":"x27","project":"XMANAI","topic":"Architektura","title":"XMANAI platforma v1.0","summary":"Galutine platformos ir irankiu laida su dokumentacija.","prompt":"Kokios funkcijos igyvendintos ir kokiu komponentu reikia joms paleisti?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e50d014211"},{"id":"x24","project":"XMANAI","topic":"Architektura","title":"Sistemos architektura ir API","summary":"Architekturos, irankiu rinkiniu isdestymo bei API projektas.","prompt":"Kokios ivestys, isvestys ir integravimo sasajos dokumentuotos?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5e670ca95"},{"id":"x26","project":"XMANAI","topic":"DI metodai","title":"DI irankiu rinkiniai","summary":"Antroji DI irankiu rinkiniu laida.","prompt":"Kokiems modeliams taikomi paaiskinimai ir kaip jie pateikiami naudotojui?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5fbbad143"},{"id":"x25","project":"XMANAI","topic":"Architektura","title":"Istekliu valdymo irankiu rinkiniai","summary":"Galutine istekliu valdymo irankiu laida.","prompt":"Kaip valdomi duomenys, modeliai, ju versijos ir prieiga?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5fbbac77e"},{"id":"x37","project":"XMANAI","topic":"Saveika","title":"Galutinis minimalus veikiantis produktas","summary":"Dokumente aprasyta metodika ir numatytos platformos funkcijos.","prompt":"Kokie naudotoju vaidmenys ir darbo scenarijai aprasyti?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5fbbacac1"},{"id":"x28","project":"XMANAI","topic":"Bandymai ir TRL","title":"Galutine demonstratoriu ataskaita","summary":"Aprasomas demonstratoriu darbas su galutine platformos versija ir poveikio vertinimas.","prompt":"Kokiose aplinkose, su kokiomis uzduotimis ir rodikliais platforma isbandyta?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e50d844789"},{"id":"x29","project":"XMANAI","topic":"Perkelimas","title":"Ziniu perdavimo ir diegimo kitur planas","summary":"Dokumente aptariamas sprendimo bei jo istekliu perkelimas i kitus gamybos sektorius.","prompt":"Kokios technines salygos ir prieigos ar licencijavimo nuostatos dokumentuotos?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e50d014907"},{"id":"a20","project":"AWARE","topic":"Architektura","title":"Atnaujinta situacijos suvokimo sistemos architektura","summary":"Dokumentuojama atnaujinta sistemos architektura, stebejimo ir isvadu darymo funkcijos.","prompt":"Kaip sistemoje susieti stebejimo signalai, situacijos kontekstas ir DI asistento veiksmai?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e51f5436ef"},{"id":"a31","project":"AWARE","topic":"Saveika","title":"DI asistento veikimo koncepcija","summary":"Aprasoma dirbtiniu situacijos suvokimu gristo asistento veikimo koncepcija.","prompt":"Kada asistentas inicijuoja pagalba ir kas priima galutini sprendima?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e51f544430"},{"id":"a22","project":"AWARE","topic":"DI metodai","title":"Skrydziu vadovo ketinimu nustatymo metodas","summary":"Metodas skrydziu vadovo ketinimams nustatyti naudojant sekimo duomenis.","prompt":"Kokie signalai naudojami ir kaip dokumentuojamas ketinimo nustatymas?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e52976efd8"},{"id":"a25","project":"AWARE","topic":"DI metodai","title":"Ketinimu susiejimas su uzduotimis","summary":"Modulis skrydziu vadovo ketinimams susieti su konkreciomis uzduotimis.","prompt":"Kaip ketinimas susiejamas su uzduotimi ir kokie atvejai aprasyti?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e52fbfd355"},{"id":"a23","project":"AWARE","topic":"Saveika","title":"Skrydziu vadovo darbo pagalbos priemones","summary":"Aprasytos keturios pagalbos priemones, ju veikimas ir apribojimai.","prompt":"Kokiai uzduociai skirta kiekviena priemone ir kaip rodoma pagalba?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e52a272922"},{"id":"a26","project":"AWARE","topic":"Saveika","title":"Demesio ir veiksmu sasajoje stebejimas","summary":"Ataskaitoje aprasyti zvilgsnio sekimo ir saveikos su zmogaus ir masinos sasaja rezultatai.","prompt":"Kaip siejami zvilgsnio, sasajos ir eismo konteksto duomenys?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5202dd2f6"},{"id":"a24","project":"AWARE","topic":"Architektura","title":"Integracija su skrydziu valdymo simuliatoriumi","summary":"Aprasyta atnaujintos sistemos integracija su skrydziu valdymo simuliatoriumi.","prompt":"Kokias sasajas, duomenu srautus ir simuliavimo aplinka dokumentuoja ataskaita?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e52c70ae34"},{"id":"a21","project":"AWARE","topic":"Bandymai ir TRL","title":"DI asistento veikimo ir pavoju ataskaita","summary":"Aprasytas asistento veikimas, nustatyti pavojai ir ju mazinimo priemones.","prompt":"Kokie pavojai nustatyti ir kokie darbo scenarijai naudoti jiems nagrineti?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e52fbf9a94"},{"id":"a33","project":"AWARE","topic":"Bandymai ir TRL","title":"Simuliavimo scenarijai","summary":"Apibrezti eksperimentu ir vertinimo simuliavimo scenarijai.","prompt":"Kokius darbo rezimus, pradine situacija ir ivykius apima scenarijai?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e52a26e92e"},{"id":"a27","project":"AWARE","topic":"Bandymai ir TRL","title":"Galutinis eksperimentinio tyrimo planas","summary":"Aprasoma eksperimentu eiga, skirta koncepcijai patikrinti.","prompt":"Kokios bandymo salygos, dalyviai, uzduotys ir matavimo proceduros numatyti?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e5281ce239"},{"id":"a29","project":"AWARE","topic":"Bandymai ir TRL","title":"Eksperimentinio tyrimo ataskaita","summary":"Ataskaita apie galutini koncepcijos patikrinima.","prompt":"Kokios salygos faktiskai isbandytos ir kokie matavimai pateikti?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e52fbfc201"},{"id":"a32","project":"AWARE","topic":"Bandymai ir TRL","title":"Technologines brandos (TRL) ataskaita","summary":"Dokumentas apie sistemos ir projekto rezultatu atitikti technologines brandos reikalavimams.","prompt":"Koks TRL nurodytas, kuriam rezultatui ir kokiais bandymais jis pagristas?","url":"https://ec.europa.eu/research/participants/documents/downloadPublic?appId=PPGMS&documentIds=080166e53409226f"}];
+const key = "xmanai-aware-komentarai-v1";
+const byId = id => document.getElementById(id);
+const notice = byId("notice");
+let notes = {};
+try {
+  notes = JSON.parse(localStorage.getItem(key) || "{}");
+} catch {
+  notice.textContent = "Nepavyko nuskaityti issaugotu komentaru.";
+}
+function persist() {
+  try {
+    localStorage.setItem(key, JSON.stringify(notes));
+    return true;
+  } catch {
+    notice.textContent = "Narsykle neleido issaugoti komentaru. Atsisiuskite JSON kopija.";
+    return false;
+  }
+}
+function add(parent, tag, content, className) {
+  const element = document.createElement(tag);
+  element.textContent = content;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+const normalize = value => value.toLocaleLowerCase("lt").normalize("NFD").replace(/\p{M}/gu, "");
+for (const topic of [...new Set(rows.map(row => row.topic))].sort((a,b) => a.localeCompare(b,"lt"))) {
+  byId("topic").add(new Option(topic));
+}
+function render() {
+  const results = byId("results");
+  results.replaceChildren();
+  const query = normalize(byId("query").value.trim());
+  const project = byId("project").value;
+  const topic = byId("topic").value;
+  const visible = rows.filter(row =>
+    (!project || project === row.project) && (!topic || topic === row.topic) &&
+    normalize([row.project,row.topic,row.title,row.summary,row.prompt].join(" ")).includes(query)
+  );
+  byId("count").textContent = visible.length ? "Rodoma " + visible.length + " is " + rows.length + " rezultatu." : "Pagal pasirinktus filtrus rezultatu nerasta.";
+  for (const row of visible) {
+    const card = add(results,"article","");
+    add(card,"p",row.project + " � " + row.topic,"meta");
+    add(card,"h3",row.title);
+    add(card,"p",row.summary);
+    add(card,"p",row.prompt,"question");
+    const source = add(card,"a","Atverti dokumenta");
+    source.href = row.url;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    const details = add(card,"details","");
+    const summary = add(details,"summary",notes[row.id]?.text ? "Redaguoti komentara" : "Rasyti komentara");
+    const label = add(details,"label","Komentaras");
+    label.htmlFor = "note-" + row.id;
+    const input = add(details,"textarea","");
+    input.id = label.htmlFor;
+    input.rows = 3;
+    input.value = notes[row.id]?.text ?? "";
+    const save = add(details,"button","Issaugoti komentara","primary");
+    save.type = "button";
+    const status = add(details,"p",notes[row.id]?.text ? "Komentaras issaugotas." : "");
+    status.setAttribute("role","status");
+    function saveNote(explicit) {
+      const text = input.value;
+      if (text.trim()) notes[row.id] = {text,date:new Date().toISOString()};
+      else delete notes[row.id];
+      const saved = persist();
+      summary.textContent = text.trim() ? "Redaguoti komentara" : "Rasyti komentara";
+      status.textContent = saved ? (text.trim() ? "Komentaras issaugotas." : (explicit ? "Komentaras tuscias." : "")) : "Komentaras laikomas iki puslapio uzdarymo.";
+    }
+    input.addEventListener("input", () => saveNote(false));
+    save.addEventListener("click", () => saveNote(true));
+  }
+}
+for (const id of ["project","topic","query"]) byId(id).addEventListener("input",render);
+function download(extension, data, type) {
+  const url = URL.createObjectURL(new Blob([data],{type}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "XMANAI-AWARE-komentarai." + extension;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+function csvCell(value) {
+  const text = /^[\s]*[=+@-]|^[\t\r\n]/u.test(value) ? "'" + value : value;
+  return '"' + text.replaceAll('"','""') + '"';
+}
+byId("csv").onclick = () => {
+  const table = [["Projektas","Rezultatas","Saltinio URL","Atnaujinta (UTC)","Komentaras"]];
+  for (const row of rows) if (notes[row.id]?.text) table.push([row.project,row.title,row.url,notes[row.id].date,notes[row.id].text]);
+  download("csv","\ufeff"+table.map(line => line.map(csvCell).join(";")).join("\r\n"),"text/csv;charset=utf-8");
+};
+byId("json").onclick = () => download("json", JSON.stringify({version:1,notes},null,2),"application/json");
+byId("restore").onclick = () => byId("file").click();
+byId("file").onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const imported = {};
+    if (data?.version !== 1 || !data.notes || typeof data.notes !== "object" || Array.isArray(data.notes)) throw Error();
+    const entries = Object.entries(data.notes);
+    for (const [id,note] of entries) {
+      if (!rows.some(row => row.id === id) || typeof note?.text !== "string" || !note.text.trim() ||
+          typeof note.date !== "string" || !Number.isFinite(Date.parse(note.date))) throw Error();
+      if (!notes[id] || Date.parse(note.date) > Date.parse(notes[id].date)) imported[id] = {text:note.text,date:note.date};
+    }
+    notes = {...notes,...imported};
+    const saved = persist();
+    if (saved) notice.textContent = "Ikelta komentaru: " + Object.keys(imported).length + ". Sutampantiems irasams palikta naujesne versija.";
+    render();
+  } catch {
+    notice.textContent = "Nepavyko ikelti. Pasirinkite sioje platformoje eksportuota JSON faila.";
+  }
+};
+render();
+</script>
+</html>
+
