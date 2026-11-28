@@ -1,0 +1,1 @@
+# xmanai-aware-analize
